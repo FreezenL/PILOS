@@ -1,13 +1,13 @@
 <template>
-  <secret-component></secret-component>
+  <div>
+    Hello!
+  </div>
 </template>
 
 <script>
-import SecretComponent from '../components/SecretComponent/SecretComponent'
 
-export default {
-  components: {
-    SecretComponent
-  }
-}
 </script>
+
+<style scoped>
+
+</style>
