@@ -1911,6 +1911,383 @@ module.exports = {
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/Room/RoomAdminComponent.vue?vue&type=script&lang=js&":
+/*!**********************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/Room/RoomAdminComponent.vue?vue&type=script&lang=js& ***!
+  \**********************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    room: Object,
+    roomtypes: [{
+      value: 'a',
+      text: 'Vorlesung'
+    }, {
+      value: 'b',
+      text: 'Meeting'
+    }, {
+      value: 'd',
+      text: 'Prüfung'
+    }, {
+      value: 'd',
+      text: 'Übung'
+    }]
+  },
+  data: function data() {
+    return {
+      userfields: [{
+        key: 'firstname',
+        label: 'Vorname',
+        sortable: true
+      }, {
+        key: 'lastname',
+        label: 'Nachname',
+        sortable: true
+      }, {
+        key: 'email',
+        label: 'Email',
+        sortable: true
+      }, {
+        key: 'role',
+        label: 'Rolle',
+        sortable: true
+      }, {
+        key: 'actions',
+        label: 'Aktion'
+      }],
+      filefields: [{
+        key: 'filename',
+        label: 'Dateiname',
+        sortable: true
+      }, {
+        key: 'created_at',
+        label: 'Hochgeladen am',
+        sortable: true
+      }, {
+        key: 'visible',
+        label: 'Sichtbar',
+        sortable: true
+      }, {
+        key: 'active',
+        label: 'In Meeting nutzen',
+        sortable: true
+      }, {
+        key: 'actions',
+        label: 'Aktion'
+      }],
+      files: [{
+        id: 1,
+        filename: 'Laravel-Intro.pdf',
+        created_at: '2020-06-10 09:55',
+        visible: false,
+        active: false
+      }]
+    };
+  },
+  methods: {
+    genAccessCode: function genAccessCode(event) {
+      console.log('HI');
+      this.room.accessCode = Math.floor(Math.random() * (999999999 - 111111112)) + 111111111;
+    }
+  },
+  computed: {
+    roomUrl: function roomUrl() {
+      return window.location.origin + this.$router.resolve({
+        name: 'rooms.join',
+        params: {
+          id: this.room.publicID
+        }
+      }).href;
+    },
+    accessCode: function accessCode() {
+      if (this.room.accessCode) {
+        return String(this.room.accessCode).match(/.{1,3}/g).join('-');
+      } else {}
+    }
+  }
+});
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/Room/RoomComponent.vue?vue&type=script&lang=js&":
 /*!*****************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/Room/RoomComponent.vue?vue&type=script&lang=js& ***!
@@ -1959,7 +2336,7 @@ __webpack_require__.r(__webpack_exports__);
   methods: {
     say: function say(message) {
       this.$router.push({
-        name: 'room',
+        name: 'rooms.view',
         params: {
           id: this.id
         }
@@ -2547,6 +2924,8 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _api_base__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../api/base */ "./resources/js/api/base.js");
+/* harmony import */ var _components_Room_RoomAdminComponent__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../components/Room/RoomAdminComponent */ "./resources/js/components/Room/RoomAdminComponent.vue");
 //
 //
 //
@@ -2662,125 +3041,180 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-/* harmony default export */ __webpack_exports__["default"] = ({});
+
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    RoomAdmin: _components_Room_RoomAdminComponent__WEBPACK_IMPORTED_MODULE_1__["default"]
+  },
+  data: function data() {
+    return {
+      room_id: null,
+      room: null,
+      accessCode: null,
+      accessCodeValid: null
+    };
+  },
+  // Component not loaded yet
+  beforeRouteEnter: function beforeRouteEnter(to, from, next) {
+    _api_base__WEBPACK_IMPORTED_MODULE_0__["default"].call('rooms/' + to.params.id).then(function (response) {
+      next(function (vm) {
+        vm.room = response.data.data;
+        vm.room_id = to.params.id;
+      });
+    })["catch"](function (error) {
+      if (error.response) {
+        if (error.response.status === 404) {
+          next('/404');
+        }
+
+        if (error.response.status == 403) {
+          next(function (vm) {
+            vm.room_id = to.params.id;
+          });
+        }
+
+        console.log(error.response.data);
+        console.log(error.response.status);
+        console.log(error.response.headers);
+      } else if (error.request) {
+        /*
+           * The request was made but no response was received, `error.request`
+           * is an instance of XMLHttpRequest in the browser and an instance
+           * of http.ClientRequest in Node.js
+           */
+        console.log(error.request);
+      }
+    });
+  },
+  methods: {
+    reload: function reload() {
+      var _this = this;
+
+      var url = 'rooms/' + this.room_id;
+      if (this.accessCode != null) url += "?code=" + this.accessCode;
+      _api_base__WEBPACK_IMPORTED_MODULE_0__["default"].call(url).then(function (response) {
+        _this.room = response.data.data;
+        _this.accessCodeValid = null;
+      })["catch"](function (error) {
+        if (error.response) {
+          if (error.response.status == 401 && error.response.data.message == 'invalid_code') {
+            _this.accessCodeValid = false;
+          }
+
+          if (error.response.status == 403) {
+            _this.room = null;
+            _this.accessCode = null;
+          }
+
+          console.log(error.response.data);
+          console.log(error.response.status);
+          console.log(error.response.headers);
+        } else if (error.request) {
+          /*
+             * The request was made but no response was received, `error.request`
+             * is an instance of XMLHttpRequest in the browser and an instance
+             * of http.ClientRequest in Node.js
+             */
+          console.log(error.request);
+        }
+      });
+    },
+    start: function start() {
+      var url = 'rooms/' + this.room_id + "/start";
+      if (this.accessCode != null) url += "?code=" + this.accessCode;
+      _api_base__WEBPACK_IMPORTED_MODULE_0__["default"].call(url).then(function (response) {
+        console.log(response.data);
+      })["catch"](function (error) {
+        if (error.response) {
+          console.log(error.response.data);
+          console.log(error.response.status);
+          console.log(error.response.headers);
+        } else if (error.request) {
+          /*
+             * The request was made but no response was received, `error.request`
+             * is an instance of XMLHttpRequest in the browser and an instance
+             * of http.ClientRequest in Node.js
+             */
+          console.log(error.request);
+        }
+      });
+    },
+    join: function join() {
+      var _this2 = this;
+
+      var url = 'rooms/' + this.room_id + "/join";
+      if (this.accessCode != null) url += "?code=" + this.accessCode;
+      _api_base__WEBPACK_IMPORTED_MODULE_0__["default"].call(url).then(function (response) {
+        console.log(response.data);
+      })["catch"](function (error) {
+        if (error.response) {
+          if (error.response.status == 460) {
+            _this2.room.running = false;
+          }
+
+          console.log(error.response.data);
+          console.log(error.response.status);
+          console.log(error.response.headers);
+        } else if (error.request) {
+          /*
+             * The request was made but no response was received, `error.request`
+             * is an instance of XMLHttpRequest in the browser and an instance
+             * of http.ClientRequest in Node.js
+             */
+          console.log(error.request);
+        }
+      });
+    },
+    joinMembership: function joinMembership(event) {
+      var _this3 = this;
+
+      _api_base__WEBPACK_IMPORTED_MODULE_0__["default"].call('rooms/' + this.room.id + "/membership", {
+        method: 'post',
+        data: {
+          code: this.accessCode
+        }
+      }).then(function (response) {
+        _this3.reload();
+      })["catch"](function (error) {
+        if (error.response) {
+          if (error.response.status == 401 && error.response.data.message == 'invalid_code') {
+            _this3.room.loggedIn = false;
+            _this3.accessCodeValid = false;
+          }
+
+          if (error.response.status == 403) {
+            // @TODO Show error, join membership deacticated by room owner
+            _this3.reload();
+          }
+
+          console.log(error.response.data);
+          console.log(error.response.status);
+          console.log(error.response.headers);
+        } else if (error.request) {
+          console.log(error.request);
+        }
+      });
+    },
+    leaveMembership: function leaveMembership(event) {
+      var _this4 = this;
+
+      _api_base__WEBPACK_IMPORTED_MODULE_0__["default"].call('rooms/' + this.room.id + "/membership", {
+        method: 'delete'
+      }).then(function (response) {
+        _this4.reload();
+      })["catch"](function (error) {
+        if (error.response) {
+          console.log(error.response.data);
+          console.log(error.response.status);
+          console.log(error.response.headers);
+        } else if (error.request) {
+          console.log(error.request);
+        }
+      });
+    }
+  }
+});
 
 /***/ }),
 
@@ -49348,6 +49782,25 @@ exports.push([module.i, "\n.logo[data-v-63cd6604] {\n\n  height: 80px;\n  max-wi
 
 /***/ }),
 
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/rooms/View.vue?vue&type=style&index=0&id=5d6d53bb&scoped=true&lang=css&":
+/*!***********************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/rooms/View.vue?vue&type=style&index=0&id=5d6d53bb&scoped=true&lang=css& ***!
+  \***********************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n.btn-group-vertical-block[data-v-5d6d53bb]{\n  width: 100%;\n}\n.roomicon[data-v-5d6d53bb]{\n  margin-top: 8px;\n}\n\n", ""]);
+
+// exports
+
+
+/***/ }),
+
 /***/ "./node_modules/css-loader/lib/css-base.js":
 /*!*************************************************!*\
   !*** ./node_modules/css-loader/lib/css-base.js ***!
@@ -81916,6 +82369,36 @@ if(false) {}
 
 /***/ }),
 
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/rooms/View.vue?vue&type=style&index=0&id=5d6d53bb&scoped=true&lang=css&":
+/*!***************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/rooms/View.vue?vue&type=style&index=0&id=5d6d53bb&scoped=true&lang=css& ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../node_modules/css-loader??ref--6-1!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/src??ref--6-2!../../../../node_modules/vue-loader/lib??vue-loader-options!./View.vue?vue&type=style&index=0&id=5d6d53bb&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/rooms/View.vue?vue&type=style&index=0&id=5d6d53bb&scoped=true&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
 /***/ "./node_modules/style-loader/lib/addStyles.js":
 /*!****************************************************!*\
   !*** ./node_modules/style-loader/lib/addStyles.js ***!
@@ -82516,6 +82999,1122 @@ var e=function(){return(e=Object.assign||function(e){for(var t,r=1,s=arguments.l
 
 /***/ }),
 
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/Room/RoomAdminComponent.vue?vue&type=template&id=1c38223c&scoped=true&":
+/*!**************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/Room/RoomAdminComponent.vue?vue&type=template&id=1c38223c&scoped=true& ***!
+  \**************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c("div", [
+    _c("div", { staticClass: "row pt-7 pt-sm-9" }, [
+      _c("div", { staticClass: "col-lg-8 col-sm-12" }, [
+        _c("h4", [_vm._v("Zugang für Teilnehmer")]),
+        _vm._v(" "),
+        _c(
+          "div",
+          { staticClass: "jumbotron p-4" },
+          [
+            _c(
+              "b-button",
+              { staticClass: "float-right", attrs: { variant: "light" } },
+              [_c("i", { staticClass: "fas fa-copy" })]
+            ),
+            _vm._v(" "),
+            _c("strong", [_vm._v("Mit PILOS teilnehmen")]),
+            _c("br"),
+            _vm._v("\n        Link: " + _vm._s(_vm.roomUrl)),
+            _c("br"),
+            _vm._v(" "),
+            _vm.accessCode
+              ? _c("span", [_vm._v("Zugangscode: " + _vm._s(_vm.accessCode))])
+              : _vm._e()
+          ],
+          1
+        )
+      ]),
+      _vm._v(" "),
+      _c(
+        "div",
+        { staticClass: "offset-lg-1 col-lg-3 col-sm-12 mt-5" },
+        [
+          _c(
+            "b-button-group",
+            {
+              staticClass: "btn-group-vertical-block btn-block",
+              attrs: { vertical: "" }
+            },
+            [
+              _c(
+                "b-button",
+                {
+                  directives: [
+                    {
+                      name: "b-toggle",
+                      rawName: "v-b-toggle.collapse-settings",
+                      modifiers: { "collapse-settings": true }
+                    }
+                  ],
+                  attrs: { variant: "dark" }
+                },
+                [
+                  _c("i", { staticClass: "fas fa-cog" }),
+                  _vm._v(" Einstellungen")
+                ]
+              ),
+              _vm._v(" "),
+              _c(
+                "b-button",
+                {
+                  directives: [
+                    {
+                      name: "b-toggle",
+                      rawName: "v-b-toggle.collapse-statistics",
+                      modifiers: { "collapse-statistics": true }
+                    }
+                  ],
+                  attrs: { variant: "dark" }
+                },
+                [
+                  _c("i", { staticClass: "fas fa-chart-line" }),
+                  _vm._v(" Statistik")
+                ]
+              ),
+              _vm._v(" "),
+              _c(
+                "b-button",
+                {
+                  directives: [
+                    {
+                      name: "b-toggle",
+                      rawName: "v-b-toggle.collapse-files",
+                      modifiers: { "collapse-files": true }
+                    }
+                  ],
+                  attrs: { variant: "dark" }
+                },
+                [
+                  _c("i", { staticClass: "fas fa-folder-open" }),
+                  _vm._v(" Dateien")
+                ]
+              )
+            ],
+            1
+          )
+        ],
+        1
+      )
+    ]),
+    _vm._v(" "),
+    _c("div", { staticClass: "row" }, [
+      _c(
+        "div",
+        { staticClass: "col-lg-12 col-sm-12" },
+        [
+          _c(
+            "b-collapse",
+            { staticClass: "pt-4", attrs: { id: "collapse-settings" } },
+            [
+              _c(
+                "b-card",
+                {
+                  attrs: {
+                    header: "Einstellungen",
+                    "header-text-variant": "white",
+                    "header-tag": "header",
+                    "header-bg-variant": "dark"
+                  }
+                },
+                [
+                  _c("b-card-text", [
+                    _c("form", [
+                      _c("div", { staticClass: "row" }, [
+                        _c("div", { staticClass: "col-lg-3 col-sm-12 " }, [
+                          _c("h5", [_vm._v("Allgemein")]),
+                          _vm._v(" "),
+                          _c("div", { staticClass: "form-group" }, [
+                            _c("label", { attrs: { for: "inputPassword4" } }, [
+                              _vm._v("Typ")
+                            ]),
+                            _vm._v(" "),
+                            _c(
+                              "div",
+                              { staticClass: "input-group mb-3" },
+                              [
+                                _c("b-form-select", {
+                                  attrs: { options: _vm.roomtypes }
+                                })
+                              ],
+                              1
+                            )
+                          ]),
+                          _vm._v(" "),
+                          _c("div", { staticClass: "form-group" }, [
+                            _c(
+                              "label",
+                              { attrs: { for: "settings-roomname" } },
+                              [_vm._v("Raumname")]
+                            ),
+                            _vm._v(" "),
+                            _c("div", { staticClass: "input-group mb-3" }, [
+                              _c("input", {
+                                directives: [
+                                  {
+                                    name: "model",
+                                    rawName: "v-model",
+                                    value: _vm.room.name,
+                                    expression: "room.name"
+                                  }
+                                ],
+                                staticClass: "form-control",
+                                attrs: {
+                                  type: "text",
+                                  placeholder: "",
+                                  id: "settings-roomname"
+                                },
+                                domProps: { value: _vm.room.name },
+                                on: {
+                                  input: function($event) {
+                                    if ($event.target.composing) {
+                                      return
+                                    }
+                                    _vm.$set(
+                                      _vm.room,
+                                      "name",
+                                      $event.target.value
+                                    )
+                                  }
+                                }
+                              })
+                            ])
+                          ]),
+                          _vm._v(" "),
+                          _c("div", { staticClass: "form-group" }, [
+                            _c(
+                              "label",
+                              { attrs: { for: "settings-welcome" } },
+                              [_vm._v("Begrüßungsnachricht (max. 500 Zeichen)")]
+                            ),
+                            _vm._v(" "),
+                            _c("div", { staticClass: "input-group mb-3" }, [
+                              _c("textarea", {
+                                directives: [
+                                  {
+                                    name: "model",
+                                    rawName: "v-model",
+                                    value: _vm.room.settings.welcome,
+                                    expression: "room.settings.welcome"
+                                  }
+                                ],
+                                staticClass: "form-control",
+                                attrs: {
+                                  type: "text",
+                                  placeholder: "",
+                                  id: "settings-welcome"
+                                },
+                                domProps: { value: _vm.room.settings.welcome },
+                                on: {
+                                  input: function($event) {
+                                    if ($event.target.composing) {
+                                      return
+                                    }
+                                    _vm.$set(
+                                      _vm.room.settings,
+                                      "welcome",
+                                      $event.target.value
+                                    )
+                                  }
+                                }
+                              })
+                            ])
+                          ]),
+                          _vm._v(" "),
+                          _c("div", { staticClass: "form-group" }, [
+                            _c(
+                              "label",
+                              { attrs: { for: "settings-maxParticipants" } },
+                              [_vm._v("Max. Anzahl Teilnehmer")]
+                            ),
+                            _vm._v(" "),
+                            _c("div", { staticClass: "input-group mb-3" }, [
+                              _c("input", {
+                                directives: [
+                                  {
+                                    name: "model",
+                                    rawName: "v-model.number",
+                                    value: _vm.room.settings.maxParticipants,
+                                    expression: "room.settings.maxParticipants",
+                                    modifiers: { number: true }
+                                  }
+                                ],
+                                staticClass: "form-control",
+                                attrs: {
+                                  type: "number",
+                                  min: "1",
+                                  placeholder: "unbegrenzt",
+                                  id: "settings-maxParticipants"
+                                },
+                                domProps: {
+                                  value: _vm.room.settings.maxParticipants
+                                },
+                                on: {
+                                  input: function($event) {
+                                    if ($event.target.composing) {
+                                      return
+                                    }
+                                    _vm.$set(
+                                      _vm.room.settings,
+                                      "maxParticipants",
+                                      _vm._n($event.target.value)
+                                    )
+                                  },
+                                  blur: function($event) {
+                                    return _vm.$forceUpdate()
+                                  }
+                                }
+                              }),
+                              _vm._v(" "),
+                              _c("div", { staticClass: "input-group-append" }, [
+                                _c(
+                                  "button",
+                                  {
+                                    staticClass: "btn btn-outline-secondary",
+                                    attrs: { type: "button" },
+                                    on: {
+                                      click: function($event) {
+                                        _vm.room.settings.maxParticipants = null
+                                      }
+                                    }
+                                  },
+                                  [_c("i", { staticClass: "fas fa-trash" })]
+                                )
+                              ])
+                            ])
+                          ]),
+                          _vm._v(" "),
+                          _c("div", { staticClass: "form-group" }, [
+                            _c(
+                              "label",
+                              { attrs: { for: "settings-duration" } },
+                              [_vm._v("Dauer")]
+                            ),
+                            _vm._v(" "),
+                            _c("div", { staticClass: "input-group mb-3" }, [
+                              _c("input", {
+                                directives: [
+                                  {
+                                    name: "model",
+                                    rawName: "v-model.number",
+                                    value: _vm.room.settings.duration,
+                                    expression: "room.settings.duration",
+                                    modifiers: { number: true }
+                                  }
+                                ],
+                                staticClass: "form-control",
+                                attrs: {
+                                  type: "number",
+                                  min: "1",
+                                  placeholder: "unbegrenzt",
+                                  "aria-label":
+                                    "Example text with button addon",
+                                  id: "settings-duration"
+                                },
+                                domProps: { value: _vm.room.settings.duration },
+                                on: {
+                                  input: function($event) {
+                                    if ($event.target.composing) {
+                                      return
+                                    }
+                                    _vm.$set(
+                                      _vm.room.settings,
+                                      "duration",
+                                      _vm._n($event.target.value)
+                                    )
+                                  },
+                                  blur: function($event) {
+                                    return _vm.$forceUpdate()
+                                  }
+                                }
+                              }),
+                              _vm._v(" "),
+                              _c("div", { staticClass: "input-group-append" }, [
+                                _c(
+                                  "span",
+                                  {
+                                    staticClass: "input-group-text",
+                                    attrs: { id: "basic-addon1" }
+                                  },
+                                  [_vm._v("min")]
+                                )
+                              ]),
+                              _vm._v(" "),
+                              _c("div", { staticClass: "input-group-append" }, [
+                                _c(
+                                  "button",
+                                  {
+                                    staticClass: "btn btn-outline-secondary",
+                                    attrs: { type: "button" },
+                                    on: {
+                                      click: function($event) {
+                                        _vm.room.settings.duration = null
+                                      }
+                                    }
+                                  },
+                                  [_c("i", { staticClass: "fas fa-trash" })]
+                                )
+                              ])
+                            ])
+                          ])
+                        ]),
+                        _vm._v(" "),
+                        _c("div", { staticClass: "col-lg-3 col-sm-12 " }, [
+                          _c("h5", [_vm._v("Sicherheit")]),
+                          _vm._v(" "),
+                          _c(
+                            "div",
+                            { staticClass: "form-group" },
+                            [
+                              _c(
+                                "label",
+                                { attrs: { for: "inputPassword4" } },
+                                [_vm._v("Zugangscode")]
+                              ),
+                              _vm._v(" "),
+                              _c(
+                                "b-input-group",
+                                [
+                                  _c(
+                                    "b-input-group-prepend",
+                                    [
+                                      _c(
+                                        "b-button",
+                                        {
+                                          attrs: {
+                                            variant: "outline-secondary"
+                                          },
+                                          on: { click: _vm.genAccessCode }
+                                        },
+                                        [
+                                          _c("i", {
+                                            staticClass: "fas fa-dice"
+                                          })
+                                        ]
+                                      )
+                                    ],
+                                    1
+                                  ),
+                                  _vm._v(" "),
+                                  _c("b-form-input", {
+                                    attrs: {
+                                      type: "number",
+                                      readonly: "",
+                                      placeholder: "ungeschützt"
+                                    },
+                                    model: {
+                                      value: _vm.room.accessCode,
+                                      callback: function($$v) {
+                                        _vm.$set(
+                                          _vm.room,
+                                          "accessCode",
+                                          _vm._n($$v)
+                                        )
+                                      },
+                                      expression: "room.accessCode"
+                                    }
+                                  }),
+                                  _vm._v(" "),
+                                  _c(
+                                    "b-input-group-append",
+                                    [
+                                      _c(
+                                        "b-button",
+                                        {
+                                          attrs: {
+                                            variant: "outline-secondary"
+                                          },
+                                          on: {
+                                            click: function($event) {
+                                              _vm.room.accessCode = null
+                                            }
+                                          }
+                                        },
+                                        [
+                                          _c("i", {
+                                            staticClass: "fas fa-trash"
+                                          })
+                                        ]
+                                      )
+                                    ],
+                                    1
+                                  )
+                                ],
+                                1
+                              ),
+                              _vm._v(" "),
+                              _c("div", { staticClass: "input-group mb-3" }, [
+                                _c("br"),
+                                _vm._v(" "),
+                                _c("small", { staticClass: "text-muted" }, [
+                                  _vm._v(
+                                    "\n                        Zugangsbeschränkung für den Beitritt und die Mitgliedschaft in einem Raum.\n                      "
+                                  )
+                                ])
+                              ])
+                            ],
+                            1
+                          ),
+                          _vm._v(" "),
+                          _c("div", { staticClass: "form-group" }, [
+                            _c("label", { attrs: { for: "inputPassword4" } }, [
+                              _vm._v("Sicheitsstufe")
+                            ]),
+                            _vm._v(" "),
+                            _c(
+                              "div",
+                              { staticClass: "custom-control custom-radio" },
+                              [
+                                _c("input", {
+                                  staticClass: "custom-control-input",
+                                  attrs: {
+                                    type: "radio",
+                                    id: "customRadio1",
+                                    name: "customRadio"
+                                  }
+                                }),
+                                _vm._v(" "),
+                                _c(
+                                  "label",
+                                  {
+                                    staticClass: "custom-control-label",
+                                    attrs: { for: "customRadio1" }
+                                  },
+                                  [
+                                    _vm._v("Öffentlich"),
+                                    _c("br"),
+                                    _c("small", { staticClass: "text-muted" }, [
+                                      _vm._v(
+                                        "Jeder\n                        mit dem Link kann beitreten"
+                                      )
+                                    ])
+                                  ]
+                                )
+                              ]
+                            ),
+                            _vm._v(" "),
+                            _c(
+                              "div",
+                              { staticClass: "custom-control custom-radio" },
+                              [
+                                _c("input", {
+                                  staticClass: "custom-control-input",
+                                  attrs: {
+                                    type: "radio",
+                                    id: "customRadio2",
+                                    name: "customRadio"
+                                  }
+                                }),
+                                _vm._v(" "),
+                                _c(
+                                  "label",
+                                  {
+                                    staticClass: "custom-control-label",
+                                    attrs: { for: "customRadio2" }
+                                  },
+                                  [
+                                    _vm._v("Intern"),
+                                    _c("br"),
+                                    _c("small", { staticClass: "text-muted" }, [
+                                      _vm._v(
+                                        "Alle\n                        Nutzer"
+                                      )
+                                    ])
+                                  ]
+                                )
+                              ]
+                            ),
+                            _vm._v(" "),
+                            _c(
+                              "div",
+                              { staticClass: "custom-control custom-radio" },
+                              [
+                                _c("input", {
+                                  staticClass: "custom-control-input",
+                                  attrs: {
+                                    type: "radio",
+                                    id: "customRadio3",
+                                    name: "customRadio"
+                                  }
+                                }),
+                                _vm._v(" "),
+                                _c(
+                                  "label",
+                                  {
+                                    staticClass: "custom-control-label",
+                                    attrs: { for: "customRadio3" }
+                                  },
+                                  [
+                                    _vm._v("Geschlossen"),
+                                    _c("br"),
+                                    _c("small", { staticClass: "text-muted" }, [
+                                      _vm._v(
+                                        "Nur\n                        Teilnehmer"
+                                      )
+                                    ])
+                                  ]
+                                )
+                              ]
+                            )
+                          ])
+                        ]),
+                        _vm._v(" "),
+                        _c("div", { staticClass: "col-lg-3 col-sm-12 " }, [
+                          _c("h5", [_vm._v("Berechtigungen")]),
+                          _vm._v(" "),
+                          _c("div", { staticClass: "form-group" }, [
+                            _c(
+                              "div",
+                              { staticClass: "custom-control custom-switch" },
+                              [
+                                _c("input", {
+                                  staticClass: "custom-control-input",
+                                  attrs: {
+                                    type: "checkbox",
+                                    id: "customSwitch1"
+                                  }
+                                }),
+                                _vm._v(" "),
+                                _c(
+                                  "label",
+                                  {
+                                    staticClass: "custom-control-label",
+                                    attrs: { for: "customSwitch1" }
+                                  },
+                                  [_vm._v("Neue Mitglieder akzeptieren")]
+                                )
+                              ]
+                            ),
+                            _vm._v(" "),
+                            _c(
+                              "div",
+                              { staticClass: "custom-control custom-switch" },
+                              [
+                                _c("input", {
+                                  staticClass: "custom-control-input",
+                                  attrs: {
+                                    type: "checkbox",
+                                    id: "customSwitch1"
+                                  }
+                                }),
+                                _vm._v(" "),
+                                _c(
+                                  "label",
+                                  {
+                                    staticClass: "custom-control-label",
+                                    attrs: { for: "customSwitch1" }
+                                  },
+                                  [
+                                    _vm._v(
+                                      "Jeder Teilnehmer kann das Meeting starten"
+                                    )
+                                  ]
+                                )
+                              ]
+                            ),
+                            _vm._v(" "),
+                            _c("hr"),
+                            _vm._v(" "),
+                            _c("label", { attrs: { for: "inputPassword4" } }, [
+                              _vm._v("Standardrolle")
+                            ]),
+                            _vm._v(" "),
+                            _c(
+                              "div",
+                              { staticClass: "custom-control custom-radio" },
+                              [
+                                _c("input", {
+                                  staticClass: "custom-control-input",
+                                  attrs: {
+                                    type: "radio",
+                                    id: "customRadio1",
+                                    name: "customRadio"
+                                  }
+                                }),
+                                _vm._v(" "),
+                                _c(
+                                  "label",
+                                  {
+                                    staticClass: "custom-control-label",
+                                    attrs: { for: "customRadio1" }
+                                  },
+                                  [
+                                    _vm._v("Gast"),
+                                    _c("br"),
+                                    _c("small", { staticClass: "text-muted" }, [
+                                      _vm._v("Moderator muss Beitritt erlauben")
+                                    ])
+                                  ]
+                                )
+                              ]
+                            ),
+                            _vm._v(" "),
+                            _c(
+                              "div",
+                              { staticClass: "custom-control custom-radio" },
+                              [
+                                _c("input", {
+                                  staticClass: "custom-control-input",
+                                  attrs: {
+                                    type: "radio",
+                                    id: "customRadio2",
+                                    name: "customRadio"
+                                  }
+                                }),
+                                _vm._v(" "),
+                                _c(
+                                  "label",
+                                  {
+                                    staticClass: "custom-control-label",
+                                    attrs: { for: "customRadio2" }
+                                  },
+                                  [_vm._v("Teilnehmer")]
+                                )
+                              ]
+                            ),
+                            _vm._v(" "),
+                            _c(
+                              "div",
+                              { staticClass: "custom-control custom-radio" },
+                              [
+                                _c("input", {
+                                  staticClass: "custom-control-input",
+                                  attrs: {
+                                    type: "radio",
+                                    id: "customRadio3",
+                                    name: "customRadio"
+                                  }
+                                }),
+                                _vm._v(" "),
+                                _c(
+                                  "label",
+                                  {
+                                    staticClass: "custom-control-label",
+                                    attrs: { for: "customRadio3" }
+                                  },
+                                  [_vm._v("Moderator")]
+                                )
+                              ]
+                            )
+                          ])
+                        ]),
+                        _vm._v(" "),
+                        _c("div", { staticClass: "col-lg-3 col-sm-12 " }, [
+                          _c("h5", [_vm._v("Einschränkungen")]),
+                          _vm._v(" "),
+                          _c("div", { staticClass: "form-group" }, [
+                            _c(
+                              "div",
+                              { staticClass: "custom-control custom-switch" },
+                              [
+                                _c("input", {
+                                  staticClass: "custom-control-input",
+                                  attrs: {
+                                    type: "checkbox",
+                                    id: "customSwitch1"
+                                  }
+                                }),
+                                _vm._v(" "),
+                                _c(
+                                  "label",
+                                  {
+                                    staticClass: "custom-control-label",
+                                    attrs: { for: "customSwitch1" }
+                                  },
+                                  [_vm._v("Kamera deaktivieren")]
+                                )
+                              ]
+                            ),
+                            _vm._v(" "),
+                            _c(
+                              "div",
+                              { staticClass: "custom-control custom-switch" },
+                              [
+                                _c("input", {
+                                  staticClass: "custom-control-input",
+                                  attrs: {
+                                    type: "checkbox",
+                                    id: "customSwitch1"
+                                  }
+                                }),
+                                _vm._v(" "),
+                                _c(
+                                  "label",
+                                  {
+                                    staticClass: "custom-control-label",
+                                    attrs: { for: "customSwitch1" }
+                                  },
+                                  [_vm._v("Nur Moderatoren sehen Webcams")]
+                                )
+                              ]
+                            ),
+                            _vm._v(" "),
+                            _c(
+                              "div",
+                              { staticClass: "custom-control custom-switch" },
+                              [
+                                _c("input", {
+                                  staticClass: "custom-control-input",
+                                  attrs: {
+                                    type: "checkbox",
+                                    id: "customSwitch1"
+                                  }
+                                }),
+                                _vm._v(" "),
+                                _c(
+                                  "label",
+                                  {
+                                    staticClass: "custom-control-label",
+                                    attrs: { for: "customSwitch1" }
+                                  },
+                                  [_vm._v("Mikrofon deaktivieren")]
+                                )
+                              ]
+                            ),
+                            _vm._v(" "),
+                            _c(
+                              "div",
+                              { staticClass: "custom-control custom-switch" },
+                              [
+                                _c("input", {
+                                  staticClass: "custom-control-input",
+                                  attrs: {
+                                    type: "checkbox",
+                                    id: "customSwitch1"
+                                  }
+                                }),
+                                _vm._v(" "),
+                                _c(
+                                  "label",
+                                  {
+                                    staticClass: "custom-control-label",
+                                    attrs: { for: "customSwitch1" }
+                                  },
+                                  [_vm._v("Öffentlichen Chat deaktivieren")]
+                                )
+                              ]
+                            ),
+                            _vm._v(" "),
+                            _c(
+                              "div",
+                              { staticClass: "custom-control custom-switch" },
+                              [
+                                _c("input", {
+                                  staticClass: "custom-control-input",
+                                  attrs: {
+                                    type: "checkbox",
+                                    id: "customSwitch1"
+                                  }
+                                }),
+                                _vm._v(" "),
+                                _c(
+                                  "label",
+                                  {
+                                    staticClass: "custom-control-label",
+                                    attrs: { for: "customSwitch1" }
+                                  },
+                                  [_vm._v("Privaten Chat deaktivieren")]
+                                )
+                              ]
+                            ),
+                            _vm._v(" "),
+                            _c(
+                              "div",
+                              { staticClass: "custom-control custom-switch" },
+                              [
+                                _c("input", {
+                                  staticClass: "custom-control-input",
+                                  attrs: {
+                                    type: "checkbox",
+                                    id: "customSwitch1"
+                                  }
+                                }),
+                                _vm._v(" "),
+                                _c(
+                                  "label",
+                                  {
+                                    staticClass: "custom-control-label",
+                                    attrs: { for: "customSwitch1" }
+                                  },
+                                  [_vm._v("Geteile Notizen bearbeiten")]
+                                )
+                              ]
+                            )
+                          ])
+                        ])
+                      ])
+                    ])
+                  ])
+                ],
+                1
+              )
+            ],
+            1
+          ),
+          _vm._v(" "),
+          _c(
+            "b-collapse",
+            { staticClass: "pt-4", attrs: { id: "collapse-statistics" } },
+            [
+              _c(
+                "b-card",
+                {
+                  attrs: {
+                    header: "Statistik",
+                    "header-text-variant": "white",
+                    "header-tag": "header",
+                    "header-bg-variant": "dark"
+                  }
+                },
+                [_c("b-card-text")],
+                1
+              )
+            ],
+            1
+          ),
+          _vm._v(" "),
+          _c(
+            "b-collapse",
+            { staticClass: "pt-4", attrs: { id: "collapse-files" } },
+            [
+              _c(
+                "b-card",
+                {
+                  attrs: {
+                    header: "Dateien",
+                    "header-text-variant": "white",
+                    "header-tag": "header",
+                    "header-bg-variant": "dark"
+                  }
+                },
+                [
+                  _c(
+                    "b-card-text",
+                    [
+                      _c("b-form-file", {
+                        attrs: {
+                          placeholder:
+                            "Wähle eine Datei aus, oder ziehe sie hier hin...",
+                          multiple: true
+                        }
+                      }),
+                      _vm._v(" "),
+                      _c("b-table", {
+                        attrs: {
+                          hover: "",
+                          items: _vm.files,
+                          fields: _vm.filefields
+                        },
+                        scopedSlots: _vm._u([
+                          {
+                            key: "cell(actions)",
+                            fn: function(data) {
+                              return [
+                                _c(
+                                  "b-button-group",
+                                  { staticClass: "float-right" },
+                                  [
+                                    _c(
+                                      "b-button",
+                                      { attrs: { variant: "danger" } },
+                                      [_c("i", { staticClass: "fas fa-trash" })]
+                                    )
+                                  ],
+                                  1
+                                )
+                              ]
+                            }
+                          },
+                          {
+                            key: "cell(visible)",
+                            fn: function(data) {
+                              return [
+                                _c("b-form-checkbox", {
+                                  attrs: { switch: "", size: "lg" },
+                                  model: {
+                                    value: data.value,
+                                    callback: function($$v) {
+                                      _vm.$set(data, "value", $$v)
+                                    },
+                                    expression: "data.value"
+                                  }
+                                })
+                              ]
+                            }
+                          },
+                          {
+                            key: "cell(active)",
+                            fn: function(data) {
+                              return [
+                                _c("b-form-checkbox", {
+                                  attrs: { switch: "", size: "lg" },
+                                  model: {
+                                    value: data.value,
+                                    callback: function($$v) {
+                                      _vm.$set(data, "value", $$v)
+                                    },
+                                    expression: "data.value"
+                                  }
+                                })
+                              ]
+                            }
+                          }
+                        ])
+                      })
+                    ],
+                    1
+                  )
+                ],
+                1
+              )
+            ],
+            1
+          )
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c("div", { staticClass: "col-lg-8 col-sm-12" })
+    ]),
+    _vm._v(" "),
+    _c("hr"),
+    _vm._v(" "),
+    _c("div", { staticClass: "row pt-4" }, [
+      _vm._m(0),
+      _vm._v(" "),
+      _c(
+        "div",
+        { staticClass: "col-lg-6 col-sm-12" },
+        [
+          _c(
+            "b-button-group",
+            { staticClass: "float-lg-right" },
+            [
+              _c("b-button", { attrs: { variant: "dark" } }, [
+                _c("i", { staticClass: "fas fa-user-plus" }),
+                _vm._v(" Nutzer hinzufügen")
+              ]),
+              _vm._v(" "),
+              _c("b-button", { attrs: { variant: "dark" } }, [
+                _c("i", { staticClass: "fas fa-paper-plane" }),
+                _vm._v(" Gast einladen")
+              ])
+            ],
+            1
+          )
+        ],
+        1
+      )
+    ]),
+    _vm._v(" "),
+    _c("div", { staticClass: "row pt-4" }, [
+      _c(
+        "div",
+        { staticClass: "col-lg-12 col-sm-12" },
+        [
+          _c("b-table", {
+            attrs: {
+              stacked: "md",
+              hover: "",
+              items: this.room.users,
+              fields: _vm.userfields
+            },
+            scopedSlots: _vm._u([
+              {
+                key: "cell(actions)",
+                fn: function(data) {
+                  return [
+                    _c(
+                      "b-button-group",
+                      { staticClass: "float-md-right" },
+                      [
+                        _c("b-button", { attrs: { variant: "dark" } }, [
+                          _c("i", { staticClass: "fas fa-user-edit" })
+                        ]),
+                        _vm._v(" "),
+                        _c("b-button", { attrs: { variant: "danger" } }, [
+                          _c("i", { staticClass: "fas fa-trash" })
+                        ])
+                      ],
+                      1
+                    )
+                  ]
+                }
+              },
+              {
+                key: "cell(role)",
+                fn: function(data) {
+                  return [
+                    data.value === 0
+                      ? _c("b-badge", { attrs: { variant: "primary" } }, [
+                          _vm._v("Gast")
+                        ])
+                      : _vm._e(),
+                    _vm._v(" "),
+                    data.value === 1
+                      ? _c(
+                          "b-badge",
+                          {
+                            staticClass: "text-white",
+                            attrs: { variant: "success" }
+                          },
+                          [_vm._v("Teilnehmer")]
+                        )
+                      : _vm._e(),
+                    _vm._v(" "),
+                    data.value === 2
+                      ? _c("b-badge", { attrs: { variant: "danger" } }, [
+                          _vm._v("Moderator")
+                        ])
+                      : _vm._e()
+                  ]
+                }
+              }
+            ])
+          })
+        ],
+        1
+      )
+    ])
+  ])
+}
+var staticRenderFns = [
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "col-lg-6 col-sm-12" }, [
+      _c("h4", [
+        _vm._v("Mitglieder "),
+        _c("span", { staticClass: "badge badge-pill badge-dark" }, [
+          _vm._v("126")
+        ])
+      ])
+    ])
+  }
+]
+render._withStripped = true
+
+
+
+/***/ }),
+
 /***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/Room/RoomComponent.vue?vue&type=template&id=600b4eb9&scoped=true&":
 /*!*********************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/Room/RoomComponent.vue?vue&type=template&id=600b4eb9&scoped=true& ***!
@@ -83057,9 +84656,7 @@ var render = function() {
               _c("b-navbar-brand", { attrs: { href: "#" } }, [
                 _c("img", {
                   staticStyle: { height: "2rem" },
-                  attrs: {
-                    src: "https://11.pilos-thm.de/logo/default/THMPilos.svg"
-                  }
+                  attrs: { src: "/images/logo.svg", alt: "Logo" }
                 })
               ]),
               _vm._v(" "),
@@ -83215,7 +84812,7 @@ var staticRenderFns = [
           _c("div", { staticClass: "col-md-12 col-sm-12 text-center" }, [
             _c("img", {
               staticClass: "logo",
-              attrs: { src: "https://11.pilos-thm.de/logo/default/Pilos.svg" }
+              attrs: { src: "/images/logo.svg" }
             }),
             _vm._v(" "),
             _c(
@@ -83521,10 +85118,10 @@ render._withStripped = true
 
 /***/ }),
 
-/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/rooms/View.vue?vue&type=template&id=5d6d53bb&":
-/*!********************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/rooms/View.vue?vue&type=template&id=5d6d53bb& ***!
-  \********************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/rooms/View.vue?vue&type=template&id=5d6d53bb&scoped=true&":
+/*!********************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/rooms/View.vue?vue&type=template&id=5d6d53bb&scoped=true& ***!
+  \********************************************************************************************************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -83537,620 +85134,284 @@ var render = function() {
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   return _c("div", { staticClass: "container mt-5 mb-5" }, [
-    _c("div", { staticClass: "row pt-7 pt-sm-9" }, [
-      _vm._m(0),
-      _vm._v(" "),
-      _c(
-        "div",
-        { staticClass: "offset-lg-1 col-lg-3 col-sm-12 mt-5" },
-        [
-          _c(
-            "b-button",
-            { staticClass: "btn-block", attrs: { variant: "success" } },
-            [_c("i", { staticClass: "fas fa-door-open" }), _vm._v(" Starten")]
-          )
-        ],
-        1
-      )
-    ]),
-    _vm._v(" "),
-    _c("hr"),
-    _vm._v(" "),
-    _c("div", { staticClass: "row pt-7 pt-sm-9" }, [
-      _c("div", { staticClass: "col-lg-8 col-sm-12" }, [
-        _c("h4", [_vm._v("Zugang für Teilnehmer")]),
-        _vm._v(" "),
-        _c(
+    !_vm.room
+      ? _c(
           "div",
-          { staticClass: "jumbotron p-4" },
           [
-            _c(
-              "b-button",
-              { staticClass: "float-right", attrs: { variant: "light" } },
-              [_c("i", { staticClass: "fas fa-copy" })]
-            ),
-            _vm._v(" "),
-            _c("strong", [_vm._v("Mit PILOS teilnehmen")]),
-            _c("br"),
-            _vm._v(" "),
-            _c(
-              "a",
-              { attrs: { href: "https://11.pilos-thm.de/b/sam-er3-rwm" } },
-              [_vm._v("https://11.pilos-thm.de/b/sam-er3-rwm")]
-            ),
-            _c("br"),
-            _vm._v("\n        Zugangscode: 453-532-115\n      ")
-          ],
-          1
-        )
-      ]),
-      _vm._v(" "),
-      _c(
-        "div",
-        { staticClass: "offset-lg-1 col-lg-3 col-sm-12 mt-5" },
-        [
-          _c(
-            "b-button",
-            {
-              directives: [
-                {
-                  name: "b-toggle",
-                  rawName: "v-b-toggle.collapse-1",
-                  modifiers: { "collapse-1": true }
-                }
-              ],
-              staticClass: "btn-block",
-              attrs: { variant: "dark" }
-            },
-            [_c("i", { staticClass: "fas fa-cog" }), _vm._v(" Einstellungen")]
-          )
-        ],
-        1
-      )
-    ]),
-    _vm._v(" "),
-    _c("div", {}, [
-      _c(
-        "div",
-        { staticClass: "col-lg-12 col-sm-12" },
-        [
-          _c(
-            "b-collapse",
-            { staticClass: "pt-4", attrs: { id: "collapse-1" } },
-            [
-              _c("div", { staticClass: "card" }, [
-                _c("h5", { staticClass: "card-header" }, [
-                  _vm._v("Einstellungen")
-                ]),
-                _vm._v(" "),
-                _c("div", { staticClass: "card-body" }, [
-                  _c("form", [
-                    _c("div", { staticClass: "row" }, [
-                      _c("div", { staticClass: "col-lg-3 col-sm-12 " }, [
-                        _c("h5", [_vm._v("Allgemein")]),
-                        _vm._v(" "),
-                        _c("div", { staticClass: "form-group" }, [
-                          _c("label", { attrs: { for: "inputPassword4" } }, [
-                            _vm._v("Raumname")
-                          ]),
-                          _vm._v(" "),
-                          _c("div", { staticClass: "input-group mb-3" }, [
-                            _c("input", {
-                              staticClass: "form-control",
-                              attrs: {
-                                type: "text",
-                                placeholder: "",
-                                "aria-label": "Example text with button addon",
-                                "aria-describedby": "button-addon1"
-                              }
-                            })
-                          ])
-                        ]),
-                        _vm._v(" "),
-                        _c("div", { staticClass: "form-group" }, [
-                          _c("label", { attrs: { for: "inputPassword4" } }, [
-                            _vm._v("Begrüßungsnachricht (max. 500 Zeichen)")
-                          ]),
-                          _vm._v(" "),
-                          _c("div", { staticClass: "input-group mb-3" }, [
-                            _c("textarea", {
-                              staticClass: "form-control",
-                              attrs: {
-                                type: "text",
-                                placeholder: "",
-                                "aria-label": "Example text with button addon",
-                                "aria-describedby": "button-addon1"
-                              }
-                            })
-                          ])
-                        ]),
-                        _vm._v(" "),
-                        _c("div", { staticClass: "form-group" }, [
-                          _c("label", { attrs: { for: "inputPassword4" } }, [
-                            _vm._v("Max. Anzahl Teilnehmer")
-                          ]),
-                          _vm._v(" "),
-                          _c("div", { staticClass: "input-group mb-3" }, [
-                            _c("input", {
-                              staticClass: "form-control",
-                              attrs: {
-                                type: "text",
-                                placeholder: "unbegrenzt",
-                                "aria-label": "Example text with button addon",
-                                "aria-describedby": "button-addon1"
-                              }
-                            }),
-                            _vm._v(" "),
-                            _c("div", { staticClass: "input-group-append" }, [
-                              _c(
-                                "button",
-                                {
-                                  staticClass: "btn btn-outline-secondary",
-                                  attrs: { type: "button", id: "button-addon2" }
-                                },
-                                [_c("i", { staticClass: "fas fa-trash" })]
-                              )
-                            ])
-                          ])
-                        ]),
-                        _vm._v(" "),
-                        _c("div", { staticClass: "form-group" }, [
-                          _c("label", { attrs: { for: "inputPassword4" } }, [
-                            _vm._v("Dauer")
-                          ]),
-                          _vm._v(" "),
-                          _c("div", { staticClass: "input-group mb-3" }, [
-                            _c("input", {
-                              staticClass: "form-control",
-                              attrs: {
-                                type: "text",
-                                placeholder: "unbegrenzt",
-                                "aria-label": "Example text with button addon",
-                                "aria-describedby": "button-addon1"
-                              }
-                            }),
-                            _vm._v(" "),
-                            _c("div", { staticClass: "input-group-append" }, [
-                              _c(
-                                "span",
-                                {
-                                  staticClass: "input-group-text",
-                                  attrs: { id: "basic-addon1" }
-                                },
-                                [_vm._v("min")]
-                              )
-                            ]),
-                            _vm._v(" "),
-                            _c("div", { staticClass: "input-group-append" }, [
-                              _c(
-                                "button",
-                                {
-                                  staticClass: "btn btn-outline-secondary",
-                                  attrs: { type: "button", id: "button-addon2" }
-                                },
-                                [_c("i", { staticClass: "fas fa-trash" })]
-                              )
-                            ])
-                          ])
-                        ])
-                      ]),
-                      _vm._v(" "),
-                      _c("div", { staticClass: "col-lg-3 col-sm-12 " }, [
-                        _c("h5", [_vm._v("Sicherheit")]),
-                        _vm._v(" "),
-                        _c("div", { staticClass: "form-group" }, [
-                          _c("label", { attrs: { for: "inputPassword4" } }, [
-                            _vm._v("Zugangscode")
-                          ]),
-                          _vm._v(" "),
-                          _c("div", { staticClass: "input-group mb-3" }, [
-                            _c("div", { staticClass: "input-group-prepend" }, [
-                              _c(
-                                "button",
-                                {
-                                  staticClass: "btn btn-outline-secondary",
-                                  attrs: { type: "button", id: "button-addon1" }
-                                },
-                                [_c("i", { staticClass: "fas fa-dice" })]
-                              )
-                            ]),
-                            _vm._v(" "),
-                            _c("input", {
-                              staticClass: "form-control",
-                              attrs: {
-                                type: "text",
-                                placeholder: "ungeschützt",
-                                "aria-label": "Example text with button addon",
-                                "aria-describedby": "button-addon1"
-                              }
-                            }),
-                            _vm._v(" "),
-                            _c("div", { staticClass: "input-group-append" }, [
-                              _c(
-                                "button",
-                                {
-                                  staticClass: "btn btn-outline-secondary",
-                                  attrs: { type: "button", id: "button-addon2" }
-                                },
-                                [_c("i", { staticClass: "fas fa-trash" })]
-                              )
-                            ])
-                          ])
-                        ]),
-                        _vm._v(" "),
-                        _c("div", { staticClass: "form-group" }, [
-                          _c("label", { attrs: { for: "inputPassword4" } }, [
-                            _vm._v("Sicheitsstufe")
-                          ]),
-                          _vm._v(" "),
-                          _c(
-                            "div",
-                            { staticClass: "custom-control custom-radio" },
-                            [
-                              _c("input", {
-                                staticClass: "custom-control-input",
-                                attrs: {
-                                  type: "radio",
-                                  id: "customRadio1",
-                                  name: "customRadio"
-                                }
-                              }),
-                              _vm._v(" "),
-                              _c(
-                                "label",
-                                {
-                                  staticClass: "custom-control-label",
-                                  attrs: { for: "customRadio1" }
-                                },
-                                [
-                                  _vm._v("Öffentlich"),
-                                  _c("br"),
-                                  _c("small", { staticClass: "text-muted" }, [
-                                    _vm._v(
-                                      "Jeder\n                      mit dem Link kann beitreten"
-                                    )
-                                  ])
-                                ]
-                              )
-                            ]
-                          ),
-                          _vm._v(" "),
-                          _c(
-                            "div",
-                            { staticClass: "custom-control custom-radio" },
-                            [
-                              _c("input", {
-                                staticClass: "custom-control-input",
-                                attrs: {
-                                  type: "radio",
-                                  id: "customRadio2",
-                                  name: "customRadio"
-                                }
-                              }),
-                              _vm._v(" "),
-                              _c(
-                                "label",
-                                {
-                                  staticClass: "custom-control-label",
-                                  attrs: { for: "customRadio2" }
-                                },
-                                [
-                                  _vm._v("Intern"),
-                                  _c("br"),
-                                  _c("small", { staticClass: "text-muted" }, [
-                                    _vm._v("Alle\n                      Nutzer")
-                                  ])
-                                ]
-                              )
-                            ]
-                          ),
-                          _vm._v(" "),
-                          _c(
-                            "div",
-                            { staticClass: "custom-control custom-radio" },
-                            [
-                              _c("input", {
-                                staticClass: "custom-control-input",
-                                attrs: {
-                                  type: "radio",
-                                  id: "customRadio3",
-                                  name: "customRadio"
-                                }
-                              }),
-                              _vm._v(" "),
-                              _c(
-                                "label",
-                                {
-                                  staticClass: "custom-control-label",
-                                  attrs: { for: "customRadio3" }
-                                },
-                                [
-                                  _vm._v("Geschlossen"),
-                                  _c("br"),
-                                  _c("small", { staticClass: "text-muted" }, [
-                                    _vm._v(
-                                      "Nur\n                      Teilnehmer"
-                                    )
-                                  ])
-                                ]
-                              )
-                            ]
-                          )
-                        ])
-                      ]),
-                      _vm._v(" "),
-                      _c("div", { staticClass: "col-lg-3 col-sm-12 " }, [
-                        _c("h5", [_vm._v("Berechtigungen")]),
-                        _vm._v(" "),
-                        _c("div", { staticClass: "form-group" }, [
-                          _c(
-                            "div",
-                            { staticClass: "custom-control custom-switch" },
-                            [
-                              _c("input", {
-                                staticClass: "custom-control-input",
-                                attrs: { type: "checkbox", id: "customSwitch1" }
-                              }),
-                              _vm._v(" "),
-                              _c(
-                                "label",
-                                {
-                                  staticClass: "custom-control-label",
-                                  attrs: { for: "customSwitch1" }
-                                },
-                                [_vm._v("Toggle this switch element")]
-                              )
-                            ]
-                          )
-                        ])
-                      ]),
-                      _vm._v(" "),
-                      _c("div", { staticClass: "col-lg-3 col-sm-12 " }, [
-                        _c("h5", [_vm._v("Einschränkungen")]),
-                        _vm._v(" "),
-                        _c("div", { staticClass: "form-group" }, [
-                          _c(
-                            "div",
-                            { staticClass: "custom-control custom-switch" },
-                            [
-                              _c("input", {
-                                staticClass: "custom-control-input",
-                                attrs: { type: "checkbox", id: "customSwitch1" }
-                              }),
-                              _vm._v(" "),
-                              _c(
-                                "label",
-                                {
-                                  staticClass: "custom-control-label",
-                                  attrs: { for: "customSwitch1" }
-                                },
-                                [_vm._v("Kamera deaktivieren")]
-                              )
-                            ]
-                          ),
-                          _vm._v(" "),
-                          _c(
-                            "div",
-                            { staticClass: "custom-control custom-switch" },
-                            [
-                              _c("input", {
-                                staticClass: "custom-control-input",
-                                attrs: { type: "checkbox", id: "customSwitch1" }
-                              }),
-                              _vm._v(" "),
-                              _c(
-                                "label",
-                                {
-                                  staticClass: "custom-control-label",
-                                  attrs: { for: "customSwitch1" }
-                                },
-                                [_vm._v("Nur Moderatoren sehen Webcams")]
-                              )
-                            ]
-                          ),
-                          _vm._v(" "),
-                          _c(
-                            "div",
-                            { staticClass: "custom-control custom-switch" },
-                            [
-                              _c("input", {
-                                staticClass: "custom-control-input",
-                                attrs: { type: "checkbox", id: "customSwitch1" }
-                              }),
-                              _vm._v(" "),
-                              _c(
-                                "label",
-                                {
-                                  staticClass: "custom-control-label",
-                                  attrs: { for: "customSwitch1" }
-                                },
-                                [_vm._v("Mikrofon deaktivieren")]
-                              )
-                            ]
-                          ),
-                          _vm._v(" "),
-                          _c(
-                            "div",
-                            { staticClass: "custom-control custom-switch" },
-                            [
-                              _c("input", {
-                                staticClass: "custom-control-input",
-                                attrs: { type: "checkbox", id: "customSwitch1" }
-                              }),
-                              _vm._v(" "),
-                              _c(
-                                "label",
-                                {
-                                  staticClass: "custom-control-label",
-                                  attrs: { for: "customSwitch1" }
-                                },
-                                [_vm._v("Öffentlichen Chat deaktivieren")]
-                              )
-                            ]
-                          ),
-                          _vm._v(" "),
-                          _c(
-                            "div",
-                            { staticClass: "custom-control custom-switch" },
-                            [
-                              _c("input", {
-                                staticClass: "custom-control-input",
-                                attrs: { type: "checkbox", id: "customSwitch1" }
-                              }),
-                              _vm._v(" "),
-                              _c(
-                                "label",
-                                {
-                                  staticClass: "custom-control-label",
-                                  attrs: { for: "customSwitch1" }
-                                },
-                                [_vm._v("Privaten Chat deaktivieren")]
-                              )
-                            ]
-                          ),
-                          _vm._v(" "),
-                          _c(
-                            "div",
-                            { staticClass: "custom-control custom-switch" },
-                            [
-                              _c("input", {
-                                staticClass: "custom-control-input",
-                                attrs: { type: "checkbox", id: "customSwitch1" }
-                              }),
-                              _vm._v(" "),
-                              _c(
-                                "label",
-                                {
-                                  staticClass: "custom-control-label",
-                                  attrs: { for: "customSwitch1" }
-                                },
-                                [_vm._v("Geteile Notizen bearbeiten")]
-                              )
-                            ]
-                          )
-                        ])
-                      ])
-                    ])
-                  ])
-                ])
-              ])
-            ]
-          )
-        ],
-        1
-      ),
-      _vm._v(" "),
-      _c("div", { staticClass: "col-lg-8 col-sm-12" })
-    ]),
-    _vm._v(" "),
-    _c("hr"),
-    _vm._v(" "),
-    _vm._m(1),
-    _vm._v(" "),
-    _vm._m(2)
-  ])
-}
-var staticRenderFns = [
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("div", { staticClass: "col-lg-8 col-sm-12" }, [
-      _c("h1", { staticClass: "display-4 text-left mb-3 font-weight-400" }, [
-        _vm._v("Softwaretechnik")
-      ]),
-      _vm._v(" "),
-      _c("h4", [_vm._v("Prof. Thomas Friedl")])
-    ])
-  },
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("h4", [
-      _vm._v("Teilnehmer "),
-      _c("span", { staticClass: "badge badge-pill badge-dark" }, [
-        _vm._v("126")
-      ])
-    ])
-  },
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("div", { staticClass: "row pt-4" }, [
-      _c("div", { staticClass: "col-lg-4 col-sm-12" }, [
-        _c("div", { staticClass: "card" }, [
-          _c("h5", { staticClass: "card-header" }, [_vm._v("Einstellungen")]),
-          _vm._v(" "),
-          _c("div", { staticClass: "card-body" }, [
-            _c("h5", { staticClass: "card-title" }, [
-              _vm._v("Special title treatment")
-            ]),
-            _vm._v(" "),
-            _c("p", { staticClass: "card-text" }, [
+            _c("b-alert", { attrs: { show: "" } }, [
+              _c("i", { staticClass: "fas fa-exclamation-circle" }),
               _vm._v(
-                "With supporting text below as a natural lead-in to additional\n            content."
+                " Dieser Raum kann nur von angemeldeten Nutern verwendet werden."
               )
             ]),
             _vm._v(" "),
-            _c("a", { staticClass: "btn btn-primary", attrs: { href: "#" } }, [
-              _vm._v("Go somewhere")
-            ])
-          ])
-        ])
-      ]),
-      _vm._v(" "),
-      _c("div", { staticClass: "col-lg-8 col-sm-12" }, [
-        _c("table", { staticClass: "table table-hover" }, [
-          _c("thead", [
-            _c("tr", [
-              _c("th", [_vm._v("Nachname")]),
+            _c(
+              "b-button-group",
+              [
+                _c("b-button", { on: { click: _vm.reload } }, [
+                  _c("i", { staticClass: "fas fa-sync" }),
+                  _vm._v(" Erneut versuchen\n    ")
+                ]),
+                _vm._v(" "),
+                _c(
+                  "b-button",
+                  {
+                    attrs: { variant: "success" },
+                    on: {
+                      click: function($event) {
+                        return _vm.$router.push("/login")
+                      }
+                    }
+                  },
+                  [
+                    _c("i", { staticClass: "fas fa-lock" }),
+                    _vm._v(" Anmelden\n    ")
+                  ]
+                )
+              ],
+              1
+            )
+          ],
+          1
+        )
+      : _vm._e(),
+    _vm._v(" "),
+    _vm.room
+      ? _c(
+          "div",
+          [
+            _vm.room.loggedIn
+              ? _c("div", { staticClass: "row pt-7 pt-sm-9 mb-3" }, [
+                  _c(
+                    "div",
+                    { staticClass: "col-lg-12" },
+                    [
+                      _vm.room.allowSubscription && !_vm.room.isMember
+                        ? _c(
+                            "b-button",
+                            {
+                              staticClass: "float-right",
+                              attrs: { variant: "dark" },
+                              on: { click: _vm.joinMembership }
+                            },
+                            [
+                              _c("i", { staticClass: "fas fa-user-plus" }),
+                              _vm._v(" Mitglied werden\n    ")
+                            ]
+                          )
+                        : _vm._e(),
+                      _vm._v(" "),
+                      _vm.room.isMember && _vm.room.loggedIn
+                        ? _c(
+                            "b-button",
+                            {
+                              staticClass: "float-right",
+                              attrs: { variant: "danger" },
+                              on: { click: _vm.leaveMembership }
+                            },
+                            [
+                              _c("i", { staticClass: "fas fa-user-minus" }),
+                              _vm._v(" Mitgliedschaft beenden\n      ")
+                            ]
+                          )
+                        : _vm._e()
+                    ],
+                    1
+                  )
+                ])
+              : _vm._e(),
+            _vm._v(" "),
+            _c("div", { staticClass: "row pt-7 pt-sm-9" }, [
+              _c("div", { staticClass: "col-lg-1 col-2" }, [
+                _vm.room.type
+                  ? _c(
+                      "div",
+                      {
+                        staticClass: "roomicon",
+                        style: { "background-color": _vm.room.type.color }
+                      },
+                      [_vm._v(_vm._s(_vm.room.type.short))]
+                    )
+                  : _c("div", { staticClass: "roomicon" }, [_vm._v("ME")])
+              ]),
               _vm._v(" "),
-              _c("th", [_vm._v("Vorname")]),
+              _c("div", { staticClass: "col-lg-7 col-10" }, [
+                _c("h2", { staticClass: "roomname" }, [
+                  _vm._v(_vm._s(_vm.room.name))
+                ]),
+                _vm._v(" "),
+                _c("h5", [_vm._v(_vm._s(_vm.room.owner))])
+              ]),
               _vm._v(" "),
-              _c("th", [_vm._v("Email")]),
-              _vm._v(" "),
-              _c("th", [_vm._v("Rolle")])
-            ])
-          ]),
-          _vm._v(" "),
-          _c("tbody", [
-            _c("tr", [
-              _c("td", [_vm._v("Mark")]),
-              _vm._v(" "),
-              _c("td", [_vm._v("Mark")]),
-              _vm._v(" "),
-              _c("td", [_vm._v("Otto")]),
-              _vm._v(" "),
-              _c("td", [_vm._v("@mdo")])
+              _c(
+                "div",
+                { staticClass: "offset-lg-1 col-lg-3 col-sm-12" },
+                [
+                  _vm.room.loggedIn || !_vm.room.requireAuth
+                    ? [
+                        _vm.room.running
+                          ? [
+                              _c(
+                                "b-button",
+                                {
+                                  attrs: { block: "", variant: "success" },
+                                  on: { click: _vm.join }
+                                },
+                                [
+                                  _c("i", { staticClass: "fas fa-door-open" }),
+                                  _vm._v(" Teilnehmen\n          ")
+                                ]
+                              )
+                            ]
+                          : [
+                              _vm.room.canStart
+                                ? _c(
+                                    "b-dropdown",
+                                    {
+                                      attrs: {
+                                        block: "",
+                                        split: "",
+                                        variant: "success"
+                                      },
+                                      on: { click: _vm.start },
+                                      scopedSlots: _vm._u(
+                                        [
+                                          {
+                                            key: "button-content",
+                                            fn: function() {
+                                              return [
+                                                _c("i", {
+                                                  staticClass:
+                                                    "fas fa-door-open"
+                                                }),
+                                                _vm._v(" Starten\n            ")
+                                              ]
+                                            },
+                                            proxy: true
+                                          }
+                                        ],
+                                        null,
+                                        false,
+                                        219632633
+                                      )
+                                    },
+                                    [
+                                      _vm._v(" "),
+                                      _c(
+                                        "b-dropdown-item",
+                                        { attrs: { href: "#" } },
+                                        [_vm._v("Server 11")]
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "b-dropdown-item",
+                                        { attrs: { href: "#" } },
+                                        [_vm._v("Server 12")]
+                                      )
+                                    ],
+                                    1
+                                  )
+                                : _c("b-alert", { attrs: { show: "" } }, [
+                                    _c(
+                                      "div",
+                                      {
+                                        staticClass:
+                                          "d-flex justify-content-center mb-3"
+                                      },
+                                      [_c("b-spinner")],
+                                      1
+                                    ),
+                                    _vm._v(
+                                      "\n            Der Raum ist noch nicht gestartet\n            ."
+                                    )
+                                  ])
+                            ]
+                      ]
+                    : _vm._e()
+                ],
+                2
+              )
             ]),
             _vm._v(" "),
-            _c("tr", [
-              _c("td", [_vm._v("2")]),
-              _vm._v(" "),
-              _c("td", [_vm._v("Jacob")]),
-              _vm._v(" "),
-              _c("td", [_vm._v("Thornton")]),
-              _vm._v(" "),
-              _c("td", [_vm._v("@fat")])
-            ]),
+            _c("hr"),
             _vm._v(" "),
-            _c("tr", [
-              _c("td", [_vm._v("3")]),
-              _vm._v(" "),
-              _c("td", [_vm._v("Larry")]),
-              _vm._v(" "),
-              _c("td", [_vm._v("the Bird")]),
-              _vm._v(" "),
-              _c("td", [_vm._v("@twitter")])
-            ])
-          ])
-        ])
-      ])
-    ])
-  }
-]
+            _vm.room.settings
+              ? _c("room-admin", { attrs: { room: _vm.room } })
+              : _vm._e(),
+            _vm._v(" "),
+            !_vm.room.loggedIn && _vm.room.requireAuth
+              ? _c(
+                  "div",
+                  [
+                    _c("b-alert", { attrs: { show: "" } }, [
+                      _vm._v("Für diesen Raum ist ein Zugangscode erforderlich")
+                    ]),
+                    _vm._v(" "),
+                    _c(
+                      "b-input-group",
+                      [
+                        _c("b-form-input", {
+                          attrs: {
+                            state: _vm.accessCodeValid,
+                            placeholder: "Zugangscode"
+                          },
+                          on: {
+                            keyup: function($event) {
+                              if (
+                                !$event.type.indexOf("key") &&
+                                _vm._k(
+                                  $event.keyCode,
+                                  "enter",
+                                  13,
+                                  $event.key,
+                                  "Enter"
+                                )
+                              ) {
+                                return null
+                              }
+                              return _vm.reload($event)
+                            }
+                          },
+                          model: {
+                            value: _vm.accessCode,
+                            callback: function($$v) {
+                              _vm.accessCode = $$v
+                            },
+                            expression: "accessCode"
+                          }
+                        }),
+                        _vm._v(" "),
+                        _c(
+                          "b-input-group-append",
+                          [
+                            _c(
+                              "b-button",
+                              {
+                                attrs: { variant: "success" },
+                                on: { click: _vm.reload }
+                              },
+                              [
+                                _c("i", { staticClass: "fas fa-lock" }),
+                                _vm._v(" Anmelden")
+                              ]
+                            )
+                          ],
+                          1
+                        )
+                      ],
+                      1
+                    )
+                  ],
+                  1
+                )
+              : _vm._e()
+          ],
+          1
+        )
+      : _vm._e()
+  ])
+}
+var staticRenderFns = []
 render._withStripped = true
 
 
@@ -100587,6 +101848,75 @@ window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 
 /***/ }),
 
+/***/ "./resources/js/components/Room/RoomAdminComponent.vue":
+/*!*************************************************************!*\
+  !*** ./resources/js/components/Room/RoomAdminComponent.vue ***!
+  \*************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _RoomAdminComponent_vue_vue_type_template_id_1c38223c_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./RoomAdminComponent.vue?vue&type=template&id=1c38223c&scoped=true& */ "./resources/js/components/Room/RoomAdminComponent.vue?vue&type=template&id=1c38223c&scoped=true&");
+/* harmony import */ var _RoomAdminComponent_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./RoomAdminComponent.vue?vue&type=script&lang=js& */ "./resources/js/components/Room/RoomAdminComponent.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _RoomAdminComponent_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _RoomAdminComponent_vue_vue_type_template_id_1c38223c_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _RoomAdminComponent_vue_vue_type_template_id_1c38223c_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  "1c38223c",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/components/Room/RoomAdminComponent.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/components/Room/RoomAdminComponent.vue?vue&type=script&lang=js&":
+/*!**************************************************************************************!*\
+  !*** ./resources/js/components/Room/RoomAdminComponent.vue?vue&type=script&lang=js& ***!
+  \**************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_RoomAdminComponent_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib??ref--4-0!../../../../node_modules/vue-loader/lib??vue-loader-options!./RoomAdminComponent.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/Room/RoomAdminComponent.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_RoomAdminComponent_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/components/Room/RoomAdminComponent.vue?vue&type=template&id=1c38223c&scoped=true&":
+/*!********************************************************************************************************!*\
+  !*** ./resources/js/components/Room/RoomAdminComponent.vue?vue&type=template&id=1c38223c&scoped=true& ***!
+  \********************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_RoomAdminComponent_vue_vue_type_template_id_1c38223c_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../node_modules/vue-loader/lib??vue-loader-options!./RoomAdminComponent.vue?vue&type=template&id=1c38223c&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/Room/RoomAdminComponent.vue?vue&type=template&id=1c38223c&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_RoomAdminComponent_vue_vue_type_template_id_1c38223c_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_RoomAdminComponent_vue_vue_type_template_id_1c38223c_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
 /***/ "./resources/js/components/Room/RoomComponent.vue":
 /*!********************************************************!*\
   !*** ./resources/js/components/Room/RoomComponent.vue ***!
@@ -100926,12 +102256,13 @@ var router = new vue_router__WEBPACK_IMPORTED_MODULE_0__["default"]({
       requiresAuth: true
     }
   }, {
-    path: '/room/:id',
-    name: 'room',
-    component: _views_rooms_View__WEBPACK_IMPORTED_MODULE_4__["default"],
-    meta: {
-      requiresAuth: true
-    }
+    path: '/rooms/:id',
+    name: 'rooms.view',
+    component: _views_rooms_View__WEBPACK_IMPORTED_MODULE_4__["default"]
+  }, {
+    path: '/rooms/join/:id',
+    name: 'rooms.join',
+    component: _views_rooms_View__WEBPACK_IMPORTED_MODULE_4__["default"]
   }, {
     path: '/404',
     name: '404',
@@ -101559,9 +102890,11 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _View_vue_vue_type_template_id_5d6d53bb___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./View.vue?vue&type=template&id=5d6d53bb& */ "./resources/js/views/rooms/View.vue?vue&type=template&id=5d6d53bb&");
+/* harmony import */ var _View_vue_vue_type_template_id_5d6d53bb_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./View.vue?vue&type=template&id=5d6d53bb&scoped=true& */ "./resources/js/views/rooms/View.vue?vue&type=template&id=5d6d53bb&scoped=true&");
 /* harmony import */ var _View_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./View.vue?vue&type=script&lang=js& */ "./resources/js/views/rooms/View.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+/* empty/unused harmony star reexport *//* harmony import */ var _View_vue_vue_type_style_index_0_id_5d6d53bb_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./View.vue?vue&type=style&index=0&id=5d6d53bb&scoped=true&lang=css& */ "./resources/js/views/rooms/View.vue?vue&type=style&index=0&id=5d6d53bb&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
 
 
 
@@ -101569,13 +102902,13 @@ __webpack_require__.r(__webpack_exports__);
 
 /* normalize component */
 
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
   _View_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _View_vue_vue_type_template_id_5d6d53bb___WEBPACK_IMPORTED_MODULE_0__["render"],
-  _View_vue_vue_type_template_id_5d6d53bb___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  _View_vue_vue_type_template_id_5d6d53bb_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _View_vue_vue_type_template_id_5d6d53bb_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
   false,
   null,
-  null,
+  "5d6d53bb",
   null
   
 )
@@ -101601,19 +102934,35 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./resources/js/views/rooms/View.vue?vue&type=template&id=5d6d53bb&":
-/*!**************************************************************************!*\
-  !*** ./resources/js/views/rooms/View.vue?vue&type=template&id=5d6d53bb& ***!
-  \**************************************************************************/
+/***/ "./resources/js/views/rooms/View.vue?vue&type=style&index=0&id=5d6d53bb&scoped=true&lang=css&":
+/*!****************************************************************************************************!*\
+  !*** ./resources/js/views/rooms/View.vue?vue&type=style&index=0&id=5d6d53bb&scoped=true&lang=css& ***!
+  \****************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_View_vue_vue_type_style_index_0_id_5d6d53bb_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/style-loader!../../../../node_modules/css-loader??ref--6-1!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/src??ref--6-2!../../../../node_modules/vue-loader/lib??vue-loader-options!./View.vue?vue&type=style&index=0&id=5d6d53bb&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/rooms/View.vue?vue&type=style&index=0&id=5d6d53bb&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_View_vue_vue_type_style_index_0_id_5d6d53bb_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_View_vue_vue_type_style_index_0_id_5d6d53bb_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_View_vue_vue_type_style_index_0_id_5d6d53bb_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(__WEBPACK_IMPORT_KEY__ !== 'default') (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_View_vue_vue_type_style_index_0_id_5d6d53bb_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_View_vue_vue_type_style_index_0_id_5d6d53bb_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default.a); 
+
+/***/ }),
+
+/***/ "./resources/js/views/rooms/View.vue?vue&type=template&id=5d6d53bb&scoped=true&":
+/*!**************************************************************************************!*\
+  !*** ./resources/js/views/rooms/View.vue?vue&type=template&id=5d6d53bb&scoped=true& ***!
+  \**************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_View_vue_vue_type_template_id_5d6d53bb___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../node_modules/vue-loader/lib??vue-loader-options!./View.vue?vue&type=template&id=5d6d53bb& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/rooms/View.vue?vue&type=template&id=5d6d53bb&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_View_vue_vue_type_template_id_5d6d53bb___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_View_vue_vue_type_template_id_5d6d53bb_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../node_modules/vue-loader/lib??vue-loader-options!./View.vue?vue&type=template&id=5d6d53bb&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/rooms/View.vue?vue&type=template&id=5d6d53bb&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_View_vue_vue_type_template_id_5d6d53bb_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_View_vue_vue_type_template_id_5d6d53bb___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_View_vue_vue_type_template_id_5d6d53bb_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 
