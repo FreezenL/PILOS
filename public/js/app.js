@@ -2321,7 +2321,7 @@ __webpack_require__.r(__webpack_exports__);
 //
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
-    id: Number,
+    id: String,
     name: String,
     shared: {
       type: Boolean,
@@ -3052,7 +3052,9 @@ __webpack_require__.r(__webpack_exports__);
       room_id: null,
       room: null,
       accessCode: null,
-      accessCodeValid: null
+      accessCodeInput: null,
+      accessCodeValid: null,
+      reloadTimer: ''
     };
   },
   // Component not loaded yet
@@ -3087,6 +3089,9 @@ __webpack_require__.r(__webpack_exports__);
       }
     });
   },
+  mounted: function mounted() {
+    setInterval(this.reload, 3000);
+  },
   methods: {
     reload: function reload() {
       var _this = this;
@@ -3095,11 +3100,14 @@ __webpack_require__.r(__webpack_exports__);
       if (this.accessCode != null) url += "?code=" + this.accessCode;
       _api_base__WEBPACK_IMPORTED_MODULE_0__["default"].call(url).then(function (response) {
         _this.room = response.data.data;
-        _this.accessCodeValid = null;
+        if (_this.room.loggedIn) _this.accessCodeValid = null;
       })["catch"](function (error) {
         if (error.response) {
           if (error.response.status == 401 && error.response.data.message == 'invalid_code') {
             _this.accessCodeValid = false;
+            _this.accessCode = null;
+
+            _this.reload();
           }
 
           if (error.response.status == 403) {
@@ -3212,6 +3220,10 @@ __webpack_require__.r(__webpack_exports__);
           console.log(error.request);
         }
       });
+    },
+    login: function login() {
+      this.accessCode = this.accessCodeInput;
+      this.reload();
     }
   }
 });
@@ -85247,7 +85259,7 @@ var render = function() {
                 "div",
                 { staticClass: "offset-lg-1 col-lg-3 col-sm-12" },
                 [
-                  _vm.room.loggedIn || !_vm.room.requireAuth
+                  _vm.room.loggedIn
                     ? [
                         _vm.room.running
                           ? [
@@ -85339,7 +85351,7 @@ var render = function() {
               ? _c("room-admin", { attrs: { room: _vm.room } })
               : _vm._e(),
             _vm._v(" "),
-            !_vm.room.loggedIn && _vm.room.requireAuth
+            !_vm.room.loggedIn
               ? _c(
                   "div",
                   [
@@ -85369,15 +85381,15 @@ var render = function() {
                               ) {
                                 return null
                               }
-                              return _vm.reload($event)
+                              return _vm.login($event)
                             }
                           },
                           model: {
-                            value: _vm.accessCode,
+                            value: _vm.accessCodeInput,
                             callback: function($$v) {
-                              _vm.accessCode = $$v
+                              _vm.accessCodeInput = $$v
                             },
-                            expression: "accessCode"
+                            expression: "accessCodeInput"
                           }
                         }),
                         _vm._v(" "),
@@ -85388,7 +85400,7 @@ var render = function() {
                               "b-button",
                               {
                                 attrs: { variant: "success" },
-                                on: { click: _vm.reload }
+                                on: { click: _vm.login }
                               },
                               [
                                 _c("i", { staticClass: "fas fa-lock" }),
