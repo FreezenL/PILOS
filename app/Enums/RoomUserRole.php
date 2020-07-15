@@ -13,5 +13,5 @@ final class RoomUserRole extends Enum
 {
     const GUEST     =   0;
     const USER      =   1;
-    const MODERATOR = 2;
+    const MODERATOR =   2;
 }
