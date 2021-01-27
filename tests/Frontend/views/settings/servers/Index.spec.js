@@ -395,7 +395,7 @@ describe('ServersIndex', function () {
         });
 
         moxios.wait(async () => {
-          // reload data for roomTypes
+          // reload data for servers
           const request = moxios.requests.mostRecent();
           expect(request.config.url).toBe('/api/v1/servers');
           expect(request.config.method).toBe('get');
@@ -445,8 +445,8 @@ describe('ServersIndex', function () {
                 last_page: 1,
                 path: 'http://localhost/api/v1/servers',
                 per_page: 15,
-                to: 1,
-                total: 1
+                to: 2,
+                total: 2
               }
             }
           });
@@ -566,8 +566,8 @@ describe('ServersIndex', function () {
                 last_page: 1,
                 path: 'http://localhost/api/v1/servers',
                 per_page: 15,
-                to: 1,
-                total: 1
+                to: 2,
+                total: 2
               }
             }
           });
