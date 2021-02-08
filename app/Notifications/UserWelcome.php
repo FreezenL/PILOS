@@ -2,6 +2,7 @@
 
 namespace App\Notifications;
 
+use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
@@ -16,16 +17,19 @@ class UserWelcome extends Notification
      *
      * @var string
      */
-    public $token;
+    private $token;
+
+    private $expireDate;
 
     /**
      * Create a new notification instance.
      *
      * @return void
      */
-    public function __construct($token)
+    public function __construct($token, $expireDate)
     {
         $this->token = $token;
+        $this->expireDate = $expireDate;
     }
 
     /**
@@ -53,9 +57,9 @@ class UserWelcome extends Notification
         ]);
 
         return (new MailMessage)
-            ->subject(Lang::get('User account created'))
-            ->line(Lang::get('You are receiving this email because a new user account was created for your email address.'))
-            ->action(Lang::get('Change password'), $url)
-            ->line(Lang::get('You have :count minutes to change your password.', ['count' => config('auth.passwords.'.config('auth.defaults.passwords').'.expire')]));
+            ->subject(Lang::get('mail.user_welcome.subject'))
+            ->line(Lang::get('mail.user_welcome.description'))
+            ->action(Lang::get('mail.user_welcome.action'), $url)
+            ->line(Lang::get('mail.user_welcome.expire', ['date' => $this->expireDate->isoFormat('LLLL')]));
     }
 }
